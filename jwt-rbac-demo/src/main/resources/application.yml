@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jwt-rbac-demo
+
+  datasource:
+    url: jdbc:h2:mem:jwtdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+# Custom JWT properties (read by SecurityConstants)
+app:
+  jwt:
+    # 256-bit (32 char) minimum secret for HS256. CHANGE THIS IN PRODUCTION and load from
+    # an environment variable / secrets manager instead of committing it to source control.
+    secret: "ChangeThisSuperSecretKeyToSomethingLong32B"
+    access-token-expiration-ms: 900000      # 15 minutes
+    refresh-token-expiration-ms: 604800000  # 7 days
+    header: "Authorization"
+    prefix: "Bearer "
+    login-url: "/api/auth/login"
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.example.jwtrbac: DEBUG

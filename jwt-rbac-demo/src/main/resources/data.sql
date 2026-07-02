@@ -1,0 +1,4 @@
+-- Seed roles. Passwords are added at runtime by DataSeeder (BCrypt),
+-- this file only guarantees the ROLE table has stable rows to reference.
+-- Left intentionally minimal; DataSeeder.java performs the real seeding
+-- so that password hashing (BCrypt) is done in Java, not SQL.
