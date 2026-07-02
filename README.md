@@ -74,7 +74,7 @@ without needing a full OAuth2/OIDC server for a simple internal API.
 Test
 
 1. sign up
-![alt text](image.png)
+![alt text](jwt-rbac-demo/screenshot/image.png)
 
 2. token generator 
 ![alt text](jwt-rbac-demo/screenshot/image-1.png)
